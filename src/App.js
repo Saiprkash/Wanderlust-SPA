@@ -120,6 +120,66 @@ const destinations = [
     category: "Monument",
     image: "/places/china.png",
   },
+  {
+    id: 13,
+    name: "Rome",
+    country: "Italy",
+    description:
+      "The Eternal City, renowned for ancient ruins like the Colosseum, Renaissance art, and timeless Italian cuisine.",
+    rating: 4.9,
+    category: "Heritage",
+    image: "/places/Rome.jpeg",
+  },
+  {
+    id: 14,
+    name: "Santorini",
+    country: "Greece",
+    description:
+      "A stunning Aegean island famous for its whitewashed cliffside villages, blue domes, and unforgettable sunsets.",
+    rating: 4.9,
+    category: "Beach",
+    image: "/places/Santorini.webp",
+  },
+  {
+    id: 15,
+    name: "Machu Picchu",
+    country: "Peru",
+    description:
+      "An iconic 15th-century Incan citadel perched high in the Andes Mountains, surrounded by misty peaks and ancient trails.",
+    rating: 4.9,
+    category: "Monument",
+    image: "/places/MachuPicchu.webp",
+  },
+  {
+    id: 16,
+    name: "Sydney",
+    country: "Australia",
+    description:
+      "A vibrant harbor city celebrated for the Sydney Opera House, golden beaches, and a laid-back coastal lifestyle.",
+    rating: 4.8,
+    category: "City",
+    image: "/places/Sydney.webp",
+  },
+  {
+    id: 17,
+    name: "Banff",
+    country: "Canada",
+    description:
+      "A breathtaking Rocky Mountain town known for turquoise glacial lakes, towering peaks, and pristine wilderness.",
+    rating: 4.9,
+    category: "Nature",
+    image: "/places/Banff.webp",
+  },
+  {
+    id: 18,
+    name: "Queenstown",
+    country: "New Zealand",
+    description:
+      "The adventure capital of the world, set beside Lake Wakatipu and dramatic alpine ranges ideal for thrill-seekers.",
+    rating: 4.8,
+    category: "Adventure",
+    image: "/places/Queenstown.webp",
+  },
 ];
 console.log(destinations);
 
