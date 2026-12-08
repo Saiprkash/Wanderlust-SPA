@@ -196,34 +196,38 @@ function DestinationList({ search }) {
         <span>Find your next place to explore</span>
       </div>
 
-      <div className="destination-grid">
-        {filteredDestinations.map((place) => (
-          <div className="destination-card" key={place.id}>
-            <img src={place.image} alt={place.name} />
+      {filteredDestinations.length === 0 ? (
+        <p className="no-results">No destinations found</p>
+      ) : (
+        <div className="destination-grid">
+          {filteredDestinations.map((place) => (
+            <div className="destination-card" key={place.id}>
+              <img src={place.image} alt={place.name} />
 
-            <div className="card-content">
-              <h3>{place.name}</h3>
+              <div className="card-content">
+                <h3>{place.name}</h3>
 
-              <p className="country">{place.country}</p>
+                <p className="country">{place.country}</p>
 
-              <p>{place.description}</p>
+                <p>{place.description}</p>
 
-              <div className="card-bottom">
-                <span>⭐️ {place.rating}</span>
-                <button
-                  onClick={() => {
-                    favorites.includes(place.id)
-                      ? setFavorites(favorites.filter((id) => id !== place.id))
-                      : setFavorites([...favorites, place.id]);
-                  }}
-                >
-                  {favorites.includes(place.id) ? "❤️ Saved" : "♡ Save"}
-                </button>
+                <div className="card-bottom">
+                  <span>⭐️ {place.rating}</span>
+                  <button
+                    onClick={() => {
+                      favorites.includes(place.id)
+                        ? setFavorites(favorites.filter((id) => id !== place.id))
+                        : setFavorites([...favorites, place.id]);
+                    }}
+                  >
+                    {favorites.includes(place.id) ? "❤️ Saved" : "♡ Save"}
+                  </button>
+                </div>
               </div>
             </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
     </section>
   );
 }

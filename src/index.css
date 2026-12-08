@@ -139,6 +139,13 @@ body {
   gap: 25px;
 }
 
+.no-results {
+  text-align: center;
+  font-size: 18px;
+  color: #666;
+  padding: 40px 20px;
+}
+
 .destination-card {
   background: white;
   border-radius: 18px;
