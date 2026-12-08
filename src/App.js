@@ -129,7 +129,7 @@ function App() {
     <>
       <Navbar />
       <Main search={search} setSearch={setSearch} />
-      <DestinationList search={search} />
+      <DestinationList search={search} setSearch={setSearch} />
       <Footer />
     </>
   );
@@ -183,7 +183,7 @@ function Main({ search, setSearch }) {
   );
 }
 // function Search() {}
-function DestinationList({ search }) {
+function DestinationList({ search, setSearch }) {
   const [favorites, setFavorites] = useState([]);
   const filteredDestinations = destinations.filter((place) =>
     place.name.toLowerCase().includes(search.toLowerCase()),
@@ -195,7 +195,18 @@ function DestinationList({ search }) {
         <h2>Popular Destinations</h2>
         <span>Find your next place to explore</span>
       </div>
+    <div className="results-info">
+      <span>
+        Showing {filteredDestinations.length} of {destinations.length}{" "}
+        {filteredDestinations.length === 1 ? "destination" : "destinations"}
+      </span>
 
+      {filteredDestinations.length < destinations.length && (
+      <button onClick={() => setSearch("")}>
+        Clear search
+      </button>
+  )}
+</div>
       <div className="destination-grid">
         {filteredDestinations.map((place) => (
           <div className="destination-card" key={place.id}>
