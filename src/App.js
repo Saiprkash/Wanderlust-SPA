@@ -185,9 +185,22 @@ function Main({ search, setSearch }) {
 // function Search() {}
 function DestinationList({ search }) {
   const [favorites, setFavorites] = useState([]);
+  const [sortOption, setSortOption] = useState("default");
+
   const filteredDestinations = destinations.filter((place) =>
     place.name.toLowerCase().includes(search.toLowerCase()),
   );
+
+  const sortedDestinations = [...filteredDestinations];
+
+  if (sortOption === "rating") {
+    sortedDestinations.sort((a, b) => b.rating - a.rating);
+  } else if (sortOption === "name") {
+    sortedDestinations.sort((a, b) =>
+      a.name.localeCompare(b.name),
+    );
+  }
+
   return (
     <section className="destinations" id="destinations">
       <div className="section-heading">
@@ -195,9 +208,21 @@ function DestinationList({ search }) {
         <h2>Popular Destinations</h2>
         <span>Find your next place to explore</span>
       </div>
+<div className="destination-toolbar">
+  <label htmlFor="destination-sort">Sort by:</label>
 
+  <select
+    id="destination-sort"
+    value={sortOption}
+    onChange={(e) => setSortOption(e.target.value)}
+  >
+    <option value="default">Default</option>
+    <option value="rating">Rating (high to low)</option>
+    <option value="name">Name (A to Z)</option>
+  </select>
+</div>
       <div className="destination-grid">
-        {filteredDestinations.map((place) => (
+        {sortedDestinations.map((place) => (
           <div className="destination-card" key={place.id}>
             <img src={place.image} alt={place.name} />
 
